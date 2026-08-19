@@ -39,8 +39,8 @@ func statusOf(err error) int {
 }
 
 func codeOf(err error) string {
-	if _, ok := err.(*netlist.Error); ok {
-		return "internal_error"
+	if e, ok := err.(*netlist.Error); ok {
+		return e.Code
 	}
 	if _, ok := err.(*mna.SingularError); ok {
 		return "singular_matrix"
